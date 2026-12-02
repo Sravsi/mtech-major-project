@@ -1,0 +1,141 @@
+{
+  "run": "cancer_deit_syn",
+  "timm_name": "deit_small_patch16_224",
+  "model_key": "deit",
+  "num_classes": 2,
+  "class_names": [
+    "benign",
+    "malignant"
+  ],
+  "task": "cancer",
+  "img_size": 224,
+  "use_synthetic": true,
+  "train_size": 7728,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.21059489599525683,
+      "val_accuracy": 0.8033362598770851,
+      "val_precision": 0.7995570321151716,
+      "val_recall": 0.9437908496732026,
+      "val_f1": 0.8657074340527577,
+      "val_roc_auc": 0.8834224598930482
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.11202452161747391,
+      "val_accuracy": 0.8595258999122037,
+      "val_precision": 0.8418079096045198,
+      "val_recall": 0.9738562091503268,
+      "val_f1": 0.9030303030303031,
+      "val_roc_auc": 0.9426566705113419
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0748415070883466,
+      "val_accuracy": 0.8560140474100087,
+      "val_precision": 0.8241639697950378,
+      "val_recall": 0.9986928104575163,
+      "val_f1": 0.9030732860520094,
+      "val_roc_auc": 0.959506833036245
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.0523076184186698,
+      "val_accuracy": 0.8990342405618964,
+      "val_precision": 0.9022277227722773,
+      "val_recall": 0.9529411764705882,
+      "val_f1": 0.9268912905276542,
+      "val_roc_auc": 0.9637097619796581
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.033066239656254465,
+      "val_accuracy": 0.8805970149253731,
+      "val_precision": 0.8704358068315665,
+      "val_recall": 0.9660130718954248,
+      "val_f1": 0.9157372986369269,
+      "val_roc_auc": 0.9572157561776938
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.0215692313473007,
+      "val_accuracy": 0.8902546093064091,
+      "val_precision": 0.87122969837587,
+      "val_recall": 0.9816993464052287,
+      "val_f1": 0.9231714812538414,
+      "val_roc_auc": 0.9630491768900074
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.012416407543222934,
+      "val_accuracy": 0.8902546093064091,
+      "val_precision": 0.8836930455635491,
+      "val_recall": 0.9633986928104575,
+      "val_f1": 0.9218261413383365,
+      "val_roc_auc": 0.9674530774876795
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.011718861155861146,
+      "val_accuracy": 0.8928884986830553,
+      "val_precision": 0.882282996432818,
+      "val_recall": 0.9699346405228758,
+      "val_f1": 0.9240348692403487,
+      "val_roc_auc": 0.9539739960155186
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.0014432174659863546,
+      "val_accuracy": 0.8287971905179983,
+      "val_precision": 0.8,
+      "val_recall": 0.9934640522875817,
+      "val_f1": 0.8862973760932945,
+      "val_roc_auc": 0.9303309915766662
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.0012132449547037545,
+      "val_accuracy": 0.8832309043020193,
+      "val_precision": 0.8623853211009175,
+      "val_recall": 0.9830065359477124,
+      "val_f1": 0.9187538179596824,
+      "val_roc_auc": 0.9597654748173778
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.0019407494310521487,
+      "val_accuracy": 0.8999122036874452,
+      "val_precision": 0.8916967509025271,
+      "val_recall": 0.9686274509803922,
+      "val_f1": 0.9285714285714286,
+      "val_roc_auc": 0.9606584879941282
+    }
+  ],
+  "test": {
+    "n": 1122,
+    "accuracy": 0.7477718360071302,
+    "precision": 0.874095513748191,
+    "recall": 0.755,
+    "f1": 0.8101945003353455,
+    "roc_auc": 0.856820652173913,
+    "confusion_matrix": [
+      [
+        235,
+        87
+      ],
+      [
+        196,
+        604
+      ]
+    ],
+    "sensitivity": 0.755,
+    "specificity": 0.7298136645962733
+  },
+  "efficiency": {
+    "params_M": 21.666434,
+    "device": "cuda",
+    "gflops": 9.196998144,
+    "latency_ms_bs1": 3.246150000450143
+  }
+}

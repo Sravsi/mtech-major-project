@@ -1,0 +1,12 @@
+# datasets, caches and generated images (large; re-create with scripts/ - see DATASETS.md)
+data/
+# trained models (large; the 4 demo models are attached to a GitHub Release instead)
+checkpoints/
+reports/
+logs/
+demo_samples/
+__pycache__/
+*.pyc
+.venv/
+kaggle.json
+.DS_Store

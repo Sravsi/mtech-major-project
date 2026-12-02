@@ -1,0 +1,141 @@
+{
+  "run": "heart_deit",
+  "timm_name": "deit_small_patch16_224",
+  "model_key": "deit",
+  "num_classes": 2,
+  "class_names": [
+    "no_finding",
+    "cardiomegaly"
+  ],
+  "task": "heart",
+  "img_size": 224,
+  "use_synthetic": false,
+  "train_size": 12696,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5646420219781423,
+      "val_accuracy": 0.8708661417322835,
+      "val_precision": 0.5971830985915493,
+      "val_recall": 0.5340050377833753,
+      "val_f1": 0.5638297872340425,
+      "val_roc_auc": 0.8793782345660583
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.447937331002469,
+      "val_accuracy": 0.8,
+      "val_precision": 0.42893725992317544,
+      "val_recall": 0.8438287153652393,
+      "val_f1": 0.568760611205433,
+      "val_roc_auc": 0.9070948586634946
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.4113473789296066,
+      "val_accuracy": 0.7929133858267716,
+      "val_precision": 0.4231227651966627,
+      "val_recall": 0.8942065491183879,
+      "val_f1": 0.5744336569579288,
+      "val_roc_auc": 0.9155172190871574
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.38567383865816424,
+      "val_accuracy": 0.8220472440944881,
+      "val_precision": 0.4618585298196949,
+      "val_recall": 0.8387909319899244,
+      "val_f1": 0.5957066189624329,
+      "val_roc_auc": 0.9178362920221775
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.368249245157296,
+      "val_accuracy": 0.8586614173228346,
+      "val_precision": 0.53156146179402,
+      "val_recall": 0.8060453400503779,
+      "val_f1": 0.6406406406406406,
+      "val_roc_auc": 0.9196787384619363
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.35061375266223244,
+      "val_accuracy": 0.8834645669291339,
+      "val_precision": 0.6124721603563474,
+      "val_recall": 0.6926952141057935,
+      "val_f1": 0.6501182033096927,
+      "val_roc_auc": 0.9211150826720703
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.32926093990152533,
+      "val_accuracy": 0.8889763779527559,
+      "val_precision": 0.6241900647948164,
+      "val_recall": 0.7279596977329975,
+      "val_f1": 0.672093023255814,
+      "val_roc_auc": 0.9251379043244303
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.3077179878536198,
+      "val_accuracy": 0.8889763779527559,
+      "val_precision": 0.631578947368421,
+      "val_recall": 0.6952141057934509,
+      "val_f1": 0.6618705035971223,
+      "val_roc_auc": 0.9177457858812771
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.2844298507246857,
+      "val_accuracy": 0.8350393700787402,
+      "val_precision": 0.48419540229885055,
+      "val_recall": 0.8488664987405542,
+      "val_f1": 0.616651418115279,
+      "val_roc_auc": 0.9221412107370843
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.2749849715284213,
+      "val_accuracy": 0.8956692913385826,
+      "val_precision": 0.6885714285714286,
+      "val_recall": 0.6070528967254408,
+      "val_f1": 0.6452476572958501,
+      "val_roc_auc": 0.9191721391537794
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.2416587309215707,
+      "val_accuracy": 0.8956692913385826,
+      "val_precision": 0.7037037037037037,
+      "val_recall": 0.5743073047858942,
+      "val_f1": 0.6324549237170597,
+      "val_roc_auc": 0.912654521604521
+    }
+  ],
+  "test": {
+    "n": 2540,
+    "accuracy": 0.8614173228346457,
+    "precision": 0.5433526011560693,
+    "recall": 0.7103274559193955,
+    "f1": 0.6157205240174672,
+    "roc_auc": 0.9138933978708725,
+    "confusion_matrix": [
+      [
+        1906,
+        237
+      ],
+      [
+        115,
+        282
+      ]
+    ],
+    "sensitivity": 0.7103274559193955,
+    "specificity": 0.8894073728418106
+  },
+  "efficiency": {
+    "params_M": 21.666434,
+    "device": "cuda",
+    "gflops": 9.196998144,
+    "latency_ms_bs1": 11.882749999131192
+  }
+}

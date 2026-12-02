@@ -1,0 +1,13 @@
+{
+  "task": "cancer",
+  "checkpoint": "checkpoints/cancer_deit.pt",
+  "n_images": 200,
+  "deletion_insertion": {
+    "attention_rollout_deletion": 0.8866812766463954,
+    "attention_rollout_insertion": 0.8612702154601589,
+    "gradcam_deletion": 0.7487003703746944,
+    "gradcam_insertion": 0.9816523046678464,
+    "random_deletion": 0.9266793918179532,
+    "random_insertion": 0.8966040416373809
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "run": "modality_deit_tiny",
+  "timm_name": "deit_tiny_patch16_224",
+  "model_key": "deit_tiny",
+  "num_classes": 3,
+  "class_names": [
+    "histopathology",
+    "chest_xray",
+    "fundus"
+  ],
+  "task": "modality",
+  "img_size": 224,
+  "use_synthetic": false,
+  "train_size": 6438,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.11326287646188032,
+      "val_accuracy": 1.0,
+      "val_precision": 1.0,
+      "val_recall": 1.0,
+      "val_f1": 1.0,
+      "val_roc_auc": 1.0
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.00014500154174495932,
+      "val_accuracy": 1.0,
+      "val_precision": 1.0,
+      "val_recall": 1.0,
+      "val_f1": 1.0,
+      "val_roc_auc": 1.0
+    },
+    {
+      "epoch": 3,
+      "train_loss": 9.7714731439633e-05,
+      "val_accuracy": 1.0,
+      "val_precision": 1.0,
+      "val_recall": 1.0,
+      "val_f1": 1.0,
+      "val_roc_auc": 1.0
+    }
+  ],
+  "test": {
+    "n": 1296,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "confusion_matrix": [
+      [
+        443,
+        0,
+        0
+      ],
+      [
+        0,
+        412,
+        0
+      ],
+      [
+        0,
+        0,
+        441
+      ]
+    ]
+  },
+  "efficiency": {
+    "params_M": 5.524995,
+    "device": "cuda",
+    "gflops": 2.506983552,
+    "latency_ms_bs1": 16.16979999994328
+  }
+}
