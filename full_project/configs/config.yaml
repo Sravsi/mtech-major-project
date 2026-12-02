@@ -1,0 +1,115 @@
+# ---------------------------------------------------------------------------
+# Agentic Explainable Multi-Disease Detection Framework - main configuration
+# All relative paths are resolved from the project root.
+# ---------------------------------------------------------------------------
+seed: 42
+image_size: 224          # DeiT / ViT input resolution
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  synthetic: data/synthetic
+  checkpoints: checkpoints
+  results: results
+  reports: reports
+
+# ---------------------------------------------------------------------------
+# Tasks. Each disease uses the public imaging dataset where it is visible.
+# "modality" is the Vision Agent's router (which kind of image is this?).
+# ---------------------------------------------------------------------------
+tasks:
+  cancer:
+    display_name: "Cancer (breast histopathology - malignant tumour)"
+    modality: histopathology
+    dataset: breakhis
+    raw_dir: data/raw/breakhis
+    class_names: [benign, malignant]
+    magnification: null        # e.g. "40X" to use a single magnification; null = all
+    hflip: true
+
+  heart:
+    display_name: "Heart disease (cardiomegaly on chest X-ray)"
+    modality: chest_xray
+    dataset: nih_chestxray14
+    raw_dir: data/raw/nih_chestxray14
+    class_names: [no_finding, cardiomegaly]
+    max_negatives: 15000       # sub-sample "No Finding" images to keep training manageable
+    hflip: false               # heart is on the left - do not mirror chest X-rays
+
+  diabetes:
+    display_name: "Diabetes (diabetic retinopathy on retinal fundus)"
+    modality: fundus
+    datasets:                  # all listed fundus datasets are pooled; comment one out to drop it
+      deepdrid: data/raw/deepdrid      # DeepDRiD (ISBI 2020 / Patterns 2022), 2,000 images, patient ids
+      aptos2019: data/raw/aptos2019    # APTOS 2019 (Kaggle), 3,662 images
+    class_names: [no_dr, dr]
+    positive_min_grade: 1      # DR grade >= 1 -> DR present (use 2 for "referable DR")
+    hflip: true
+
+  modality:
+    display_name: "Image modality (router)"
+    class_names: [histopathology, chest_xray, fundus]
+    max_per_class: 3000
+    hflip: true
+
+split:
+  val_frac: 0.15
+  test_frac: 0.15
+
+# ---------------------------------------------------------------------------
+# Classifier training
+# ---------------------------------------------------------------------------
+models:                       # key -> timm model name
+  deit: deit_small_patch16_224        # proposed model
+  deit_tiny: deit_tiny_patch16_224    # used for the light-weight modality router
+  deit_base: deit_base_patch16_224
+  vit: vit_base_patch16_224           # baseline
+  resnet50: resnet50                  # baseline
+  efficientnet_b0: efficientnet_b0    # baseline
+
+train:
+  epochs: 15
+  batch_size: 32
+  lr: 1.0e-4
+  weight_decay: 0.05
+  warmup_epochs: 1
+  label_smoothing: 0.0
+  class_weighting: true       # weighted cross-entropy against class imbalance
+  patience: 4                 # early stopping on validation ROC-AUC
+  num_workers: 4
+  amp: true
+
+# ---------------------------------------------------------------------------
+# Diffusion-based data augmentation (class-conditional DDPM)
+# ---------------------------------------------------------------------------
+diffusion:
+  image_size: 128
+  train_steps: 15000         # optimisation steps per disease (~55 min on an RTX 4050 6 GB)
+  sample_every: 2500         # save a sample grid + checkpoint every N steps
+  batch_size: 16
+  lr: 1.0e-4
+  num_train_timesteps: 1000
+  block_out_channels: [32, 64, 128, 256]   # sized for a 6 GB GPU (~2.9 GB peak at batch 16)
+  sample_steps: 50            # DDIM steps at generation time
+  target_ratio: 1.0           # generate minority images until minority = ratio * majority (capped below)
+  max_per_class: 3000         # cap on synthetic images per class
+
+# ---------------------------------------------------------------------------
+# Explanation-quality evaluation
+# ---------------------------------------------------------------------------
+xai:
+  idrid_dir: data/raw/idrid   # IDRiD segmentation masks (optional, see DATASETS.md)
+
+# ---------------------------------------------------------------------------
+# Vision Agent
+# ---------------------------------------------------------------------------
+agent:
+  router_checkpoint: checkpoints/modality_deit_tiny.pt
+  heads:
+    cancer: checkpoints/cancer_deit.pt
+    heart: checkpoints/heart_deit.pt
+    diabetes: checkpoints/diabetes_deit.pt
+  modality_confidence_threshold: 0.80   # below this the agent runs every head and flags it
+  run_all_heads: false                  # true = always run all three disease heads
+  min_image_side: 64
+  min_pixel_std: 5.0

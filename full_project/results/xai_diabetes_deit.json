@@ -1,0 +1,13 @@
+{
+  "task": "diabetes",
+  "checkpoint": "checkpoints/diabetes_deit.pt",
+  "n_images": 200,
+  "deletion_insertion": {
+    "attention_rollout_deletion": 0.6807478534109292,
+    "attention_rollout_insertion": 0.9247772217495367,
+    "gradcam_deletion": 0.7408514475313547,
+    "gradcam_insertion": 0.9519563112471119,
+    "random_deletion": 0.854620505534445,
+    "random_insertion": 0.8871489325021059
+  }
+}

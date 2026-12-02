@@ -1,0 +1,12 @@
+{
+  "task": "diabetes",
+  "class_names": [
+    "no_dr",
+    "dr"
+  ],
+  "image_size": 128,
+  "train_counts": [
+    1941,
+    2103
+  ]
+}

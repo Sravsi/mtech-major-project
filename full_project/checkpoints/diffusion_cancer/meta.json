@@ -1,0 +1,12 @@
+{
+  "task": "cancer",
+  "class_names": [
+    "benign",
+    "malignant"
+  ],
+  "image_size": 128,
+  "train_counts": [
+    1784,
+    3864
+  ]
+}

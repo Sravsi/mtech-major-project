@@ -1,0 +1,12 @@
+{
+  "task": "heart",
+  "class_names": [
+    "no_finding",
+    "cardiomegaly"
+  ],
+  "image_size": 128,
+  "train_counts": [
+    10714,
+    1982
+  ]
+}

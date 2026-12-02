@@ -1,0 +1,65 @@
+Agentic Explainable Multi-Disease Detection - setting up on a new computer
+==========================================================================
+
+1. Unzip this folder anywhere (any drive, any folder name).
+
+2. Install Python 3.11 from https://www.python.org/downloads/
+   (tick "Add python.exe to PATH" during installation).
+
+Windows
+-------
+3. Open a terminal (PowerShell or Command Prompt) inside the unzipped folder and run:
+
+   With an NVIDIA GPU:
+     py -3.11 -m venv .venv
+     .venv\Scripts\pip install -r requirements-lock.txt --extra-index-url https://download.pytorch.org/whl/cu126
+
+   Without an NVIDIA GPU (CPU only - slower but works):
+     py -3.11 -m venv .venv
+     .venv\Scripts\pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+     .venv\Scripts\pip install -r requirements.txt
+
+   This downloads about 1-3 GB and takes 10-20 minutes.
+
+4. Start the demo:
+     .venv\Scripts\python app.py
+   Then open http://127.0.0.1:7860 in a browser.
+   Test images are in the demo_samples folder.
+
+MacBook (macOS)
+---------------
+Works on Apple-silicon Macs (M1, M2, M3, M4). The app runs on the Mac's processor
+(CPU), which gives correct results and takes a few seconds per image.
+To check which chip you have: Apple menu > About This Mac.
+
+1. Unzip the folder (double-click the zip in Finder).
+2. Install Python 3.11 from https://www.python.org/downloads/macos/
+3. Open Terminal, go into the unzipped folder, and run:
+     cd ~/Downloads/dieases_test1        (or wherever you unzipped it)
+     python3.11 -m venv .venv
+     source .venv/bin/activate
+     pip install -r requirements-mac.txt
+4. Start the demo:
+     python app.py
+   Then open http://127.0.0.1:7860 in Safari or Chrome.
+   Each new Terminal window needs "source .venv/bin/activate" again first.
+
+Optional, faster but experimental: use the Mac GPU with
+     DEVICE=mps python app.py
+   If the answers look wrong (for example every image shown as cancer), stop it
+   with Ctrl + C and start it normally with: python app.py
+
+Older Intel Macs: current PyTorch versions are no longer released for Intel Macs,
+so requirements-mac.txt will not install there. Use an Apple-silicon Mac or a
+Windows/Linux computer.
+
+What is included
+- src, scripts, configs, app.py : the code
+- checkpoints : the 4 trained models the app needs (router + 3 DeiT-S disease models)
+- results : all experiment results (comparison.md has the main tables)
+- demo_samples : 6 held-out test images
+- presentation : the PowerPoint presentation
+
+Not included: the datasets (about 65 GB) and the baseline models. They are only
+needed to retrain. To retrain, copy the full project folder instead, or download
+the datasets again as described in DATASETS.md.

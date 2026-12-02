@@ -1,0 +1,141 @@
+{
+  "run": "diabetes_efficientnet_b0",
+  "timm_name": "efficientnet_b0",
+  "model_key": "efficientnet_b0",
+  "num_classes": 2,
+  "class_names": [
+    "no_dr",
+    "dr"
+  ],
+  "task": "diabetes",
+  "img_size": 224,
+  "use_synthetic": false,
+  "train_size": 4044,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.9866715734676709,
+      "val_accuracy": 0.8711276332094176,
+      "val_precision": 0.8708920187793427,
+      "val_recall": 0.8833333333333333,
+      "val_f1": 0.8770685579196218,
+      "val_roc_auc": 0.9504429678848283
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.3709142892566022,
+      "val_accuracy": 0.9033457249070632,
+      "val_precision": 0.8868778280542986,
+      "val_recall": 0.9333333333333333,
+      "val_f1": 0.9095127610208816,
+      "val_roc_auc": 0.9679648086624831
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.23116460817289494,
+      "val_accuracy": 0.8983890954151177,
+      "val_precision": 0.8967136150234741,
+      "val_recall": 0.9095238095238095,
+      "val_f1": 0.9030732860520094,
+      "val_roc_auc": 0.9722898978712933
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.20760639517435006,
+      "val_accuracy": 0.9083023543990086,
+      "val_precision": 0.8949771689497716,
+      "val_recall": 0.9333333333333333,
+      "val_f1": 0.9137529137529138,
+      "val_roc_auc": 0.974907715023994
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.13209911335134022,
+      "val_accuracy": 0.9256505576208178,
+      "val_precision": 0.9205607476635514,
+      "val_recall": 0.9380952380952381,
+      "val_f1": 0.9292452830188679,
+      "val_roc_auc": 0.9827211763258275
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.10038359632756236,
+      "val_accuracy": 0.919454770755886,
+      "val_precision": 0.9061784897025171,
+      "val_recall": 0.9428571428571428,
+      "val_f1": 0.9241540256709452,
+      "val_roc_auc": 0.9774824658545589
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.07559178308338954,
+      "val_accuracy": 0.9355638166047088,
+      "val_precision": 0.9299065420560748,
+      "val_recall": 0.9476190476190476,
+      "val_f1": 0.9386792452830188,
+      "val_roc_auc": 0.9855789344161437
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.06669886743359726,
+      "val_accuracy": 0.9281288723667905,
+      "val_precision": 0.9268867924528302,
+      "val_recall": 0.9357142857142857,
+      "val_f1": 0.9312796208530806,
+      "val_roc_auc": 0.9846745416512859
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.042772115473145814,
+      "val_accuracy": 0.9244114002478315,
+      "val_precision": 0.9070294784580499,
+      "val_recall": 0.9523809523809523,
+      "val_f1": 0.9291521486643438,
+      "val_roc_auc": 0.9830534022394488
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.03222336474477959,
+      "val_accuracy": 0.9219330855018587,
+      "val_precision": 0.916083916083916,
+      "val_recall": 0.9357142857142857,
+      "val_f1": 0.9257950530035336,
+      "val_roc_auc": 0.9838685861941676
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.02427127953752273,
+      "val_accuracy": 0.919454770755886,
+      "val_precision": 0.9024943310657596,
+      "val_recall": 0.9476190476190476,
+      "val_f1": 0.924506387921022,
+      "val_roc_auc": 0.9827673188138304
+    }
+  ],
+  "test": {
+    "n": 811,
+    "accuracy": 0.903822441430333,
+    "precision": 0.9112709832134293,
+    "recall": 0.9026128266033254,
+    "f1": 0.9069212410501193,
+    "roc_auc": 0.9712284548389062,
+    "confusion_matrix": [
+      [
+        353,
+        37
+      ],
+      [
+        41,
+        380
+      ]
+    ],
+    "sensitivity": 0.9026128266033254,
+    "specificity": 0.9051282051282051
+  },
+  "efficiency": {
+    "params_M": 4.01011,
+    "device": "cuda",
+    "gflops": 0.769074624,
+    "latency_ms_bs1": 15.94554999974207
+  }
+}

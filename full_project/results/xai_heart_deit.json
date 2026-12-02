@@ -1,0 +1,19 @@
+{
+  "task": "heart",
+  "checkpoint": "checkpoints/heart_deit.pt",
+  "n_images": 200,
+  "deletion_insertion": {
+    "attention_rollout_deletion": 0.6918615032080561,
+    "attention_rollout_insertion": 0.8733507107031931,
+    "gradcam_deletion": 0.6390018311788196,
+    "gradcam_insertion": 0.8697503204444158,
+    "random_deletion": 0.7846648165557002,
+    "random_insertion": 0.8179635048820637
+  },
+  "pointing_game": {
+    "attention_rollout": 0.9411764705882353,
+    "gradcam": 0.8431372549019608,
+    "random": 0.22583408363345334
+  },
+  "pointing_game_n": 51
+}
