@@ -1,0 +1,43 @@
+week,phase,step,command,finished_at,output,source,notes
+Week 1-2,Setup and data,Create Python environment,py -3.11 -m venv .venv,,.venv/,Setup guide,Run once
+Week 1-2,Setup and data,Install packages,.venv\Scripts\pip install -r requirements-lock.txt --extra-index-url https://download.pytorch.org/whl/cu126,,.venv/,Setup guide,Run once
+Week 1-2,Setup and data,Download BreakHis + DeepDRiD,python scripts/download_datasets.py --datasets breakhis deepdrid,,data/raw/breakhis; data/raw/deepdrid,Download script usage,Needs Kaggle API key
+Week 1-2,Setup and data,Download APTOS,python scripts/download_datasets.py --datasets aptos,,data/raw/aptos2019,Download script usage,Accept APTOS competition rules on Kaggle first
+Week 1-2,Setup and data,Download NIH ChestX-ray14,python scripts/download_datasets.py --datasets nih,,data/raw/nih_chestxray14,Download script usage,About 45 GB
+Week 1-2,Setup and data,Download IDRiD masks,(manual download from IEEE DataPort),,data/raw/idrid,DATASETS.md,Used only in Week 9
+Week 1-2,Setup and data,Build data tables and patient-level splits,python -m src.data.prepare,2026-11-30,data/processed/*.csv,logs/experiments.log,"cancer 7909 images/81 patients; heart 17776/10759; diabetes 5662/4162; modality 9000"
+Week 1-2,Setup and data,Resize and cache images,python -m src.data.cache,2026-11-30,data/cache/320/,logs/experiments.log,
+Week 3-4,Baselines,Cancer ResNet-50,python -m src.training.train_classifier --task cancer --model resnet50,2026-11-30 08:29,checkpoints/cancer_resnet50.pt; results/cancer_resnet50.json,logs/experiments.log,
+Week 3-4,Baselines,Cancer EfficientNet-B0,python -m src.training.train_classifier --task cancer --model efficientnet_b0,2026-11-30 08:42,checkpoints/cancer_efficientnet_b0.pt; results/cancer_efficientnet_b0.json,logs/experiments.log,
+Week 3-4,Baselines,Cancer ViT-B/16,python -m src.training.train_classifier --task cancer --model vit,2026-11-30 09:01,checkpoints/cancer_vit.pt; results/cancer_vit.json,logs/experiments.log,
+Week 3-4,Baselines,Heart ResNet-50,python -m src.training.train_classifier --task heart --model resnet50,2026-11-30 11:38,checkpoints/heart_resnet50.pt; results/heart_resnet50.json,logs/experiments.log,
+Week 3-4,Baselines,Heart EfficientNet-B0,python -m src.training.train_classifier --task heart --model efficientnet_b0,2026-11-30 11:49,checkpoints/heart_efficientnet_b0.pt; results/heart_efficientnet_b0.json,logs/experiments.log,
+Week 3-4,Baselines,Heart ViT-B/16,python -m src.training.train_classifier --task heart --model vit,2026-11-30 12:30,checkpoints/heart_vit.pt; results/heart_vit.json,logs/experiments.log,
+Week 3-4,Baselines,Diabetes ResNet-50,python -m src.training.train_classifier --task diabetes --model resnet50,2026-11-30 14:53,checkpoints/diabetes_resnet50.pt; results/diabetes_resnet50.json,logs/experiments.log,
+Week 3-4,Baselines,Diabetes EfficientNet-B0,python -m src.training.train_classifier --task diabetes --model efficientnet_b0,2026-11-30 15:08,checkpoints/diabetes_efficientnet_b0.pt; results/diabetes_efficientnet_b0.json,logs/experiments.log,
+Week 3-4,Baselines,Diabetes ViT-B/16,python -m src.training.train_classifier --task diabetes --model vit,2026-11-30 15:27,checkpoints/diabetes_vit.pt; results/diabetes_vit.json,logs/experiments.log,
+Week 5-6,DeiT-S (proposed),Cancer DeiT-S,python -m src.training.train_classifier --task cancer --model deit,2026-11-30 09:12,checkpoints/cancer_deit.pt; results/cancer_deit.json,logs/experiments.log,Used by the demo app
+Week 5-6,DeiT-S (proposed),Heart DeiT-S,python -m src.training.train_classifier --task heart --model deit,2026-11-30 12:49,checkpoints/heart_deit.pt; results/heart_deit.json,logs/experiments.log,Used by the demo app
+Week 5-6,DeiT-S (proposed),Diabetes DeiT-S,python -m src.training.train_classifier --task diabetes --model deit,2026-11-30 15:40,checkpoints/diabetes_deit.pt; results/diabetes_deit.json,logs/experiments.log,Used by the demo app
+Week 7-8,Diffusion,Cancer diffusion training,python -m src.diffusion.train_diffusion --task cancer,2026-11-30 10:57,checkpoints/diffusion_cancer/,logs/experiments.log,Started 3 times; first 2 stopped by a GPU memory leak (fixed)
+Week 7-8,Diffusion,Cancer synthetic images,python -m src.diffusion.generate --task cancer,2026-11-30,data/synthetic/cancer/,logs/experiments.log,2080 benign images
+Week 7-8,Diffusion,Cancer FID,python -m src.diffusion.fid --task cancer,2026-11-30 11:08,results/fid_cancer.json,logs/experiments.log,FID 205.43
+Week 7-8,Diffusion,Cancer DeiT-S + synthetic,python -m src.training.train_classifier --task cancer --model deit --use_synthetic,2026-11-30 11:20,checkpoints/cancer_deit_syn.pt; results/cancer_deit_syn.json,logs/experiments.log,
+Week 7-8,Diffusion,Heart diffusion training,python -m src.diffusion.train_diffusion --task heart,2026-11-30 14:00,checkpoints/diffusion_heart/,logs/experiments.log,
+Week 7-8,Diffusion,Heart synthetic images,python -m src.diffusion.generate --task heart,2026-11-30,data/synthetic/heart/,logs/experiments.log,3000 cardiomegaly images
+Week 7-8,Diffusion,Heart FID,python -m src.diffusion.fid --task heart,2026-11-30 14:15,results/fid_heart.json,logs/experiments.log,FID 126.81
+Week 7-8,Diffusion,Heart DeiT-S + synthetic,python -m src.training.train_classifier --task heart --model deit --use_synthetic,2026-11-30 14:32,checkpoints/heart_deit_syn.pt; results/heart_deit_syn.json,logs/experiments.log,
+Week 7-8,Diffusion,Diabetes diffusion training,python -m src.diffusion.train_diffusion --task diabetes,2026-11-30 17:27,checkpoints/diffusion_diabetes/,logs/experiments.log,
+Week 7-8,Diffusion,Diabetes synthetic images,python -m src.diffusion.generate --task diabetes,2026-11-30,data/synthetic/diabetes/,logs/experiments.log,162 no-DR images
+Week 7-8,Diffusion,Diabetes FID,python -m src.diffusion.fid --task diabetes,2026-11-30 17:29,results/fid_diabetes.json,logs/experiments.log,
+Week 7-8,Diffusion,Diabetes DeiT-S + synthetic,python -m src.training.train_classifier --task diabetes --model deit --use_synthetic,2026-11-30 17:47,checkpoints/diabetes_deit_syn.pt; results/diabetes_deit_syn.json,logs/experiments.log,
+Week 9,XAI,Prepare IDRiD lesion masks,python -m src.xai.prepare_masks,before 2026-11-30 run,data/processed/xai_masks.csv,logs/experiments.log,Already built; shown as skipped in the log
+Week 9,XAI,Cancer XAI evaluation,python -m src.xai.evaluate_xai --task cancer --checkpoint checkpoints/cancer_deit.pt,2026-11-30 17:49,results/xai_cancer_deit.json,logs/experiments.log,
+Week 9,XAI,Heart XAI evaluation,python -m src.xai.evaluate_xai --task heart --checkpoint checkpoints/heart_deit.pt,2026-11-30 17:51,results/xai_heart_deit.json,logs/experiments.log,
+Week 9,XAI,Diabetes XAI evaluation,python -m src.xai.evaluate_xai --task diabetes --checkpoint checkpoints/diabetes_deit.pt,2026-11-30 17:53,results/xai_diabetes_deit.json,logs/experiments.log,
+Week 10,Router and agent,Router DeiT-Tiny,python -m src.training.train_classifier --task modality --model deit_tiny --epochs 3,2026-11-30 08:00,checkpoints/modality_deit_tiny.pt; results/modality_deit_tiny.json,logs/experiments.log,Actually the first model trained in the run
+Week 10,Router and agent,Agent end-to-end check,python scripts/make_progress_reports.py,2026-12-03,progress_reports/phase6_week10_agent_end_to_end_check.csv,This session,60 test images per disease
+Week 10,Router and agent,Demo app,python app.py,,http://127.0.0.1:7860,This session,
+Week 11-12,Comparison and write-up,Final comparison,python -m src.evaluation.compare,2026-11-30 17:53,results/comparison.md,logs/experiments.log,
+Week 11-12,Comparison and write-up,Progress reports,python scripts/make_progress_reports.py,2026-12-03,progress_reports/,This session,
+All weeks,Full pipeline,Run every training step in order,python scripts/run_experiments.py,2026-11-30 08:00-17:53,all of the above,logs/experiments.log,Skips steps whose output exists
